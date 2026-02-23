@@ -1,0 +1,24 @@
+{
+  "agent_name": "Stock Analysis Coordinator",
+  "agent_id": "699c6a8c63be0d4b5eeeb66f",
+  "description": "Coordinates the research and email delivery workflow \u2014 routes research request to Tesla Research Agent, receives compiled analysis, passes it to Email Report Agent for formatting and delivery",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "workflow_status": "string",
+    "research_status": "string",
+    "email_status": "string",
+    "recipient_email": "string",
+    "summary": "string",
+    "timestamp": "string"
+  },
+  "example_response": {
+    "workflow_status": "Overall workflow status \u2014 Completed or Failed",
+    "research_status": "Status of the research phase",
+    "email_status": "Status of the email delivery phase",
+    "recipient_email": "The recipient email address",
+    "summary": "Brief summary of what was analyzed and delivered",
+    "timestamp": "ISO timestamp of workflow completion"
+  }
+}

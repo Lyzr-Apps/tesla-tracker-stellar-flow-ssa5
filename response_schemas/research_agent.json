@@ -1,0 +1,57 @@
+{
+  "agent_name": "Tesla Research Agent",
+  "agent_id": "699c6a66f75ee4297f34b958",
+  "agent_type": "text",
+  "accessor": "text",
+  "has_module_outputs": false,
+  "is_voice": false,
+  "is_manager": false,
+  "has_managed_agents": false,
+  "managed_agent_ids": [],
+  "fields": {
+    "price_summary": {
+      "type": "string",
+      "description": "Current TSLA price, daily change, volume, market cap"
+    },
+    "technical_indicators": {
+      "type": "string",
+      "description": "RSI, MACD, moving averages and their interpretation"
+    },
+    "market_sentiment": {
+      "type": "string",
+      "description": "Overall market sentiment toward Tesla — bullish, bearish, or neutral with reasoning"
+    },
+    "recent_news": {
+      "type": "string",
+      "description": "Top 3-5 recent Tesla news items with brief descriptions"
+    },
+    "analyst_actions": {
+      "type": "string",
+      "description": "Recent analyst upgrades, downgrades, or price target changes"
+    },
+    "analysis_timestamp": {
+      "type": "string",
+      "description": "ISO timestamp of when this analysis was compiled"
+    }
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "price_summary": { "type": "string", "description": "Current TSLA price, daily change, volume, market cap" },
+          "technical_indicators": { "type": "string", "description": "RSI, MACD, moving averages and their interpretation" },
+          "market_sentiment": { "type": "string", "description": "Overall market sentiment toward Tesla — bullish, bearish, or neutral with reasoning" },
+          "recent_news": { "type": "string", "description": "Top 3-5 recent Tesla news items with brief descriptions" },
+          "analyst_actions": { "type": "string", "description": "Recent analyst upgrades, downgrades, or price target changes" },
+          "analysis_timestamp": { "type": "string", "description": "ISO timestamp of when this analysis was compiled" }
+        },
+        "required": ["price_summary", "technical_indicators", "market_sentiment", "recent_news", "analyst_actions", "analysis_timestamp"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

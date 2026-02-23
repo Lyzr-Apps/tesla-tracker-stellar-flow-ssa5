@@ -1,0 +1,57 @@
+{
+  "agent_name": "Stock Analysis Coordinator",
+  "agent_id": "699c6a8c63be0d4b5eeeb66f",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "is_voice": false,
+  "is_manager": true,
+  "has_managed_agents": true,
+  "managed_agent_ids": ["699c6a66f75ee4297f34b958", "699c6a7ac4b74c5a83ecea77"],
+  "fields": {
+    "workflow_status": {
+      "type": "string",
+      "description": "Overall workflow status — Completed or Failed"
+    },
+    "research_status": {
+      "type": "string",
+      "description": "Status of the research phase"
+    },
+    "email_status": {
+      "type": "string",
+      "description": "Status of the email delivery phase"
+    },
+    "recipient_email": {
+      "type": "string",
+      "description": "The recipient email address"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Brief summary of what was analyzed and delivered"
+    },
+    "timestamp": {
+      "type": "string",
+      "description": "ISO timestamp of workflow completion"
+    }
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "workflow_status": { "type": "string", "description": "Overall workflow status — Completed or Failed" },
+          "research_status": { "type": "string", "description": "Status of the research phase" },
+          "email_status": { "type": "string", "description": "Status of the email delivery phase" },
+          "recipient_email": { "type": "string", "description": "The recipient email address" },
+          "summary": { "type": "string", "description": "Brief summary of what was analyzed and delivered" },
+          "timestamp": { "type": "string", "description": "ISO timestamp of workflow completion" }
+        },
+        "required": ["workflow_status", "research_status", "email_status", "recipient_email", "summary", "timestamp"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

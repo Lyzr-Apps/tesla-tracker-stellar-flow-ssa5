@@ -1,0 +1,72 @@
+{
+  "manager_agent_id": "699c6a8c63be0d4b5eeeb66f",
+  "research_agent_id": "699c6a66f75ee4297f34b958",
+  "email_agent_id": "699c6a7ac4b74c5a83ecea77",
+  "agents": [
+    {
+      "node_id": "manager_agent",
+      "agent_id": "699c6a8c63be0d4b5eeeb66f",
+      "agent_name": "Stock Analysis Coordinator",
+      "agent_type": "json",
+      "is_manager": true,
+      "managed_agent_ids": ["699c6a66f75ee4297f34b958", "699c6a7ac4b74c5a83ecea77"],
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false
+    },
+    {
+      "node_id": "research_agent",
+      "agent_id": "699c6a66f75ee4297f34b958",
+      "agent_name": "Tesla Research Agent",
+      "agent_type": "json",
+      "is_sub_agent": true,
+      "parent_agent_id": "699c6a8c63be0d4b5eeeb66f",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false
+    },
+    {
+      "node_id": "email_agent",
+      "agent_id": "699c6a7ac4b74c5a83ecea77",
+      "agent_name": "Email Report Agent",
+      "agent_type": "json",
+      "is_sub_agent": true,
+      "parent_agent_id": "699c6a8c63be0d4b5eeeb66f",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "persist_auth": true
+        }
+      ],
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false
+    }
+  ],
+  "schedule_config": {
+    "agent_id": "699c6a8c63be0d4b5eeeb66f",
+    "cron_expression": "*/10 * * * *",
+    "timezone": "America/New_York",
+    "message": "Run Tesla stock analysis and send the report to {{recipient_email}}",
+    "requires_user_params": ["recipient_email"],
+    "max_retries": 3,
+    "retry_delay": 30
+  }
+}

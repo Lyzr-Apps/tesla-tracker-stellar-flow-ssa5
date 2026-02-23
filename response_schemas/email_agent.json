@@ -1,0 +1,52 @@
+{
+  "agent_name": "Email Report Agent",
+  "agent_id": "699c6a7ac4b74c5a83ecea77",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "is_voice": false,
+  "is_manager": false,
+  "has_managed_agents": false,
+  "managed_agent_ids": [],
+  "fields": {
+    "email_status": {
+      "type": "string",
+      "description": "Status of the email delivery — Sent or Failed"
+    },
+    "recipient_email": {
+      "type": "string",
+      "description": "The email address the report was sent to"
+    },
+    "email_subject": {
+      "type": "string",
+      "description": "The subject line used for the email"
+    },
+    "delivery_timestamp": {
+      "type": "string",
+      "description": "ISO timestamp of when the email was sent"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error details if delivery failed, empty string if successful"
+    }
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "email_status": { "type": "string", "description": "Status of the email delivery — Sent or Failed" },
+          "recipient_email": { "type": "string", "description": "The email address the report was sent to" },
+          "email_subject": { "type": "string", "description": "The subject line used for the email" },
+          "delivery_timestamp": { "type": "string", "description": "ISO timestamp of when the email was sent" },
+          "error_message": { "type": "string", "description": "Error details if delivery failed, empty string if successful" }
+        },
+        "required": ["email_status", "recipient_email", "email_subject", "delivery_timestamp", "error_message"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

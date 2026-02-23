@@ -1,0 +1,60 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Scheduler Trigger",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Stock Analysis Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "699c6a8c63be0d4b5eeeb66f",
+      "agent_name": "Stock Analysis Coordinator",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "is_manager": true,
+      "managed_agent_ids": ["699c6a66f75ee4297f34b958", "699c6a7ac4b74c5a83ecea77"]
+    },
+    {
+      "id": "research_agent",
+      "type": "Agent",
+      "label": "Tesla Research Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699c6a66f75ee4297f34b958",
+      "agent_name": "Tesla Research Agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "is_sub_agent": true,
+      "parent_agent_id": "699c6a8c63be0d4b5eeeb66f"
+    },
+    {
+      "id": "email_agent",
+      "type": "Agent",
+      "label": "Email Report Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699c6a7ac4b74c5a83ecea77",
+      "agent_name": "Email Report Agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "is_sub_agent": true,
+      "parent_agent_id": "699c6a8c63be0d4b5eeeb66f",
+      "tools": ["GMAIL_SEND_EMAIL"]
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Email Delivered",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "research_agent" },
+    { "source": "manager_agent", "target": "email_agent" },
+    { "source": "research_agent", "target": "output_node" },
+    { "source": "email_agent", "target": "output_node" }
+  ]
+}
